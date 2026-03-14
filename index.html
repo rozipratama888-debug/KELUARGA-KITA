@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Premium</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+transition:all 0.3s ease;
+}
+
+body{
+font-family:'Segoe UI',Arial;
+color:white;
+text-align:center;
+min-height:100vh;
+background:linear-gradient(135deg,#1d4350,#2b4b5c);
+background-size:cover;
+background-position:center;
+}
+
+/* HEADER */
+
+header{
+background:rgba(255,255,255,0.1);
+padding:15px;
+}
+
+.menu{
+display:flex;
+justify-content:center;
+gap:8px;
+flex-wrap:wrap;
+padding:12px;
+background:rgba(0,0,0,0.3);
+}
+
+.menu button{
+padding:10px 20px;
+border:none;
+background:rgba(255,255,255,0.1);
+color:white;
+cursor:pointer;
+border-radius:20px;
+}
+
+.menu button:hover{
+background:#00c3ff;
+}
+
+.tab{
+display:none;
+padding:20px;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:20px;
+width:95%;
+max-width:400px;
+margin:auto;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:none;
+}
+
+button.action{
+margin-top:10px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#00c3ff,#00ffaa);
+color:white;
+cursor:pointer;
+}
+
+.hasil{
+margin-top:15px;
+padding:10px;
+background:rgba(0,0,0,0.3);
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>✨ Dashboard Premium ✨</h1>
+</header>
+
+<div class="menu">
+<button onclick="openTab('nama')">👶 Nama Anak</button>
+<button onclick="openTab('quotes')">💖 Quotes</button>
+<button onclick="openTab('ai')">🤖 AI Chat</button>
+<button onclick="openTab('background')">🖼 Background</button>
+</div>
+
+<!-- NAMA -->
+
+<div id="nama" class="tab active">
+<div class="card">
+
+<h2>Generator Nama Anak</h2>
+
+<select id="gender">
+<option value="laki">Laki-laki</option>
+<option value="perempuan">Perempuan</option>
+</select>
+
+<button class="action" onclick="buatNama()">Generate</button>
+
+<div class="hasil" id="hasilNama"></div>
+
+</div>
+</div>
+
+<!-- QUOTES -->
+
+<div id="quotes" class="tab">
+<div class="card">
+
+<h2>Quotes Cinta</h2>
+
+<button class="action" onclick="randomQuotes()">Ambil Quotes</button>
+
+<div class="hasil" id="hasilQuotes"></div>
+
+</div>
+</div>
+
+<!-- AI CHAT -->
+
+<div id="ai" class="tab">
+<div class="card">
+
+<h2>AI Asisten</h2>
+
+<div class="hasil" id="chatArea" style="height:200px;overflow:auto;text-align:left">
+Halo! Ada yang bisa saya bantu?
+</div>
+
+<input id="chatInput" placeholder="Tanya sesuatu">
+
+<button class="action" onclick="askAI()">Kirim</button>
+
+</div>
+</div>
+
+<!-- BACKGROUND -->
+
+<div id="background" class="tab">
+<div class="card">
+
+<h2>Ganti Background</h2>
+
+<input id="bgLink" placeholder="Masukkan link gambar">
+
+<button class="action" onclick="setBackground()">Ganti Background</button>
+
+<button class="action" onclick="resetBackground()">Reset Background</button>
+
+</div>
+</div>
+
+<script>
+
+/* MENU */
+
+function openTab(tab){
+
+document.querySelectorAll(".tab").forEach(x=>x.style.display="none")
+
+document.getElementById(tab).style.display="block"
+
+}
+
+/* NAMA */
+
+let namaLaki=["Muhammad Rohaan alparis"]
+
+let namaPerempuan=[
+"Anadia parisa rozelia",
+"Badra parisa rozelia"
+]
+
+function buatNama(){
+
+let gender=document.getElementById("gender").value
+
+let hasil=""
+
+if(gender=="laki"){
+
+hasil=namaLaki[Math.floor(Math.random()*namaLaki.length)]
+
+}else{
+
+hasil=namaPerempuan[Math.floor(Math.random()*namaPerempuan.length)]
+
+}
+
+document.getElementById("hasilNama").innerHTML=hasil
+
+}
+
+/* QUOTES */
+
+let quotes=[
+
+"I Love You POPY PARISA",
+
+"Kamu alasan aku tersenyum",
+
+"Aku cuma butuh kamu",
+
+"Aku ingin selalu bikin kamu bahagia"
+
+]
+
+function randomQuotes(){
+
+let q=quotes[Math.floor(Math.random()*quotes.length)]
+
+document.getElementById("hasilQuotes").innerHTML=q
+
+}
+
+/* AI */
+
+function askAI(){
+
+let input=document.getElementById("chatInput").value
+
+let chat=document.getElementById("chatArea")
+
+chat.innerHTML+="<p style='color:#00c3ff'>Anda: "+input+"</p>"
+
+let res=""
+
+if(input.includes("cinta")){
+
+res="Cinta itu indah kalau tulus ❤️"
+
+}else{
+
+res="Saya belum mengerti pertanyaan itu 🤖"
+
+}
+
+setTimeout(()=>{
+
+chat.innerHTML+="<p>AI: "+res+"</p>"
+
+chat.scrollTop=chat.scrollHeight
+
+},500)
+
+}
+
+/* BACKGROUND */
+
+function setBackground(){
+
+let link=document.getElementById("bgLink").value
+
+document.body.style.backgroundImage="url("+link+")"
+
+document.body.style.backgroundSize="cover"
+
+localStorage.setItem("bg",link)
+
+}
+
+function resetBackground(){
+
+localStorage.removeItem("bg")
+
+location.reload()
+
+}
+
+let bg=localStorage.getItem("bg")
+
+if(bg){
+
+document.body.style.backgroundImage="url("+bg+")"
+
+}
+
+</script>
+
+</body>
+</html>
